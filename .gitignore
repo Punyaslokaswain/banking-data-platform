@@ -8,3 +8,5 @@ venv/
 target/
 logs/
 .DS_Store
+
+dbt/banking_analytics/profiles.yml

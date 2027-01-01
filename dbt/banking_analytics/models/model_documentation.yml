@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customer records from the Snowflake RAW layer."
+
+  - name: stg_accounts
+    description: "Cleaned account records with normalized account types and statuses."
+
+  - name: stg_transactions
+    description: "Cleaned transaction records. Keeps one latest row per transaction ID."
+
+  - name: int_transactions_enriched
+    description: "Transactions joined to account and customer context for downstream reporting."
+
+  - name: dim_customer
+    description: "Customer dimension for banking analytics."
+
+  - name: dim_account
+    description: "Account dimension enriched with customer name and status."
+
+  - name: fct_transactions
+    description: "Transaction fact table with account, customer, and transaction details."
+
+  - name: fct_daily_account_activity
+    description: "Daily transaction counts and posted movement totals by account."
+    
+  - name: fct_transaction_alerts
+    description: "Synthetic risk-review queue for failed, reversed, and high-value transactions."
+
+snapshots:
+  - name: customer_history
+    description: "Timestamp-based history of customer attribute changes."
